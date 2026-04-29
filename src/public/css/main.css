@@ -1,0 +1,109 @@
+* {
+    box-sizing: border-box;
+}
+html,body{
+    padding: 0px;
+    margin: 0px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+}
+
+[x-cloak] { 
+    display: none !important; 
+}
+
+.container{
+    flex-grow: 1;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.p-1{
+    padding: 10px;
+}
+
+.m-1{
+    margin: 10px;
+}
+
+/*Drag*/
+/* 1. Creamos la zona de arrastre "fantasma" */
+/* 1. La capa de arrastre real estará al fondo de todo */
+.drag-base {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 35px; /* Altura exacta de tu barra */
+    -webkit-app-region: drag;
+    z-index: 1;
+}
+
+/* 2. El Menubar de Xel flotará encima */
+x-menubar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 2;
+    background: transparent !important; /* Hacemos que se vea el fondo de arrastre */
+    pointer-events: none; /* El menú no bloquea el arrastre del fondo */
+}
+
+/* 3. PERO los botones deben reaccionar al mouse */
+x-menuitem, x-label, x-menu {
+    pointer-events: auto !important; /* Los botones sí capturan el mouse */
+    -webkit-app-region: no-drag; /* Los botones NO arrastran la ventana */
+}
+
+/* Ajuste para que el contenido de la app no se suba */
+body {
+    padding-top: 35px; 
+    margin: 0;
+}
+
+.drag{
+    max-width: 100%;
+    min-width: 100%;
+    max-height: 100%;
+    min-height: 100%;
+    width: 100%;
+    height: 100%;
+    background-color: tomato; /* Para que confirmes que funciona */
+    display: block;
+    align-items: center;
+    justify-content: center;
+    -webkit-app-region: drag; /* Permite arrastrar la ventana */
+}
+
+/*btns*/
+.btn-close:hover{
+    background-color: rgb(242, 61, 61);
+}
+
+.btn-close:active{
+    background-color: rgb(242, 61, 61);
+}
+
+.btn-close:focus{
+    background-color: rgb(242, 61, 61);
+}
+
+/*table*/
+th{
+    padding: 5px !important;
+}
+
+td{
+    padding: 5px !important;
+}
+
+/*svg size*/
+
+.svg-15{
+    width: 15px;
+    height: 15px;
+}

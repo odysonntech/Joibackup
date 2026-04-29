@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' file: data:;">
+    <meta name="xel-theme" content="../../node_modules/xel/themes/adwaita-dark.css">
+    <meta name="xel-accent-color" content="#4dbe78">
+    <title>Backup Manager Pro</title>
+    <link rel="stylesheet" href="../public/css/main.css">
+    <script defer src="../../alpine.js"></script>
+</head>
+<body>
+    <div class="drag-base"></div>
+    <div style="display: flex; flex-direction: column; height: 100%;width: 100%;">
+        <x-menubar style="display: flex !important; flex-direction: column !important;">
+            <x-menuitem>
+                <x-label>Archivo</x-label>
+
+                <x-menu>
+
+                    <x-menuitem @click="open = !open">
+                        <x-label>Nuevo backup</x-label>
+                        <x-shortcut value="Control+N"></x-shortcut>
+                    </x-menuitem>
+                    <x-menuitem>
+                        <x-label>Nueva purga</x-label>
+                        <x-shortcut value="Control+S"></x-shortcut>
+                    </x-menuitem>
+                    <x-menuitem>
+                        <x-label>Nueva tarea</x-label>
+                        <x-shortcut value="Control+N"></x-shortcut>
+                    </x-menuitem>
+
+                    <hr>
+
+                    <x-menuitem>
+                        <x-label>Ver backups</x-label>
+                        <x-shortcut value="Control+O"></x-shortcut>
+                    </x-menuitem>
+                    <x-menuitem>
+                        <x-label>Ver purgas</x-label>
+                        <x-shortcut value="Control+S"></x-shortcut>
+                    </x-menuitem>
+
+                    <hr>
+
+                    <x-menuitem>
+                        <x-label>Ejecutar backups</x-label>
+                        <x-shortcut value="Control+N"></x-shortcut>
+                    </x-menuitem>
+                    <x-menuitem>
+                        <x-label>Ejecutar purga</x-label>
+                        <x-shortcut value="Control+S"></x-shortcut>
+                    </x-menuitem>
+
+                    <hr>
+
+                    <x-menuitem>
+                        <x-label>Restaurar backups</x-label>
+                        <x-shortcut value="Control+Shift+S"></x-shortcut>
+                    </x-menuitem>
+
+                    <hr>
+
+                    <x-menuitem>
+                        <x-label>Ver logs de errores</x-label>
+                        <x-shortcut value="Control+S"></x-shortcut>
+                    </x-menuitem>
+
+                    <hr>
+
+                    <x-menuitem id="quit">
+                        <x-label>Salir</x-label>
+                        <x-shortcut value="Control+Q"></x-shortcut>
+                    </x-menuitem>
+
+                    <x-menuitem id="quit_app">
+                        <x-label>Cerrar aplicacion</x-label>
+                        <x-shortcut value="Control+Q"></x-shortcut>
+                    </x-menuitem>
+
+                
+                </x-menu>
+            </x-menuitem>
+
+            <x-menuitem>
+                <x-label>Configuración</x-label>
+
+                <x-menu>
+                    <x-menuitem>
+                        <x-label>Configuración</x-label>
+                    </x-menuitem>
+                </x-menu>
+            </x-menuitem>
+
+            <x-menuitem>
+                <x-label>Ayuda</x-label>
+
+                <x-menu>
+                <x-menuitem>
+                    <x-label>Documentación</x-label>
+                </x-menuitem>
+                </x-menu>
+            </x-menuitem>
+
+            <div style="flex: 1;"></div>
+
+            <x-menuitem value="settings" slot="aside" style="cursor: pointer;" id="minimize">
+                <svg xmlns="http://www.w3.org/2000/svg" class="svg-15" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-minus"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l14 0" /></svg>
+            </x-menuitem>
+            <x-menuitem value="install" slot="aside" style="cursor: pointer;" id="maximize">
+                <svg xmlns="http://www.w3.org/2000/svg" class="svg-15" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-crop-1-1"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12" /></svg>
+            </x-menuitem>
+            <x-menuitem value="install" slot="aside" class="btn-close" style="cursor: pointer;" id="close">
+                <svg xmlns="http://www.w3.org/2000/svg" class="svg-15" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-x"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></svg>
+            </x-menuitem>
+        </x-menubar>
+        <div class="container" style="background-color: rgb(27, 27, 27);" id="content">
+            <!--table style="margin-top: 1px;">
+                <thead style="background-color: #2e2e2e;">
+                    <tr>
+                        <th>Nombre del backup</th>
+                        <th>Fecha de creación</th>
+                        <th>Tamaño</th>
+                        <th>Estado</th>
+                        <th>Accion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Backup 1</td>
+                        <td>2024-06-01 12:00:00</td>
+                        <td>500 MB</td>
+                        <td>Completado</td>
+                        <td>Completado</td>
+                    </tr>
+                    <tr>
+                        <td>Backup 1</td>
+                        <td>2024-06-01 12:00:00</td>
+                        <td>500 MB</td>
+                        <td>Completado</td>
+                        <td>Completado</td>
+                    </tr>
+                    <tr>
+                        <td>Backup 1</td>
+                        <td>2024-06-01 12:00:00</td>
+                        <td>500 MB</td>
+                        <td>Completado</td>
+                        <td>Completado</td>
+                    </tr>
+                    <tr>
+                        <td>Backup 1</td>
+                        <td>2024-06-01 12:00:00</td>
+                        <td>500 MB</td>
+                        <td>Completado</td>
+                        <td>Completado</td>
+                    </tr>
+                    <tr>
+                        <td>Backup 1</td>
+                        <td>2024-06-01 12:00:00</td>
+                        <td>500 MB</td>
+                        <td>Completado</td>
+                        <td>Completado</td>
+                    </tr>
+                    <tr>
+                        <td>Backup 1</td>
+                        <td>2024-06-01 12:00:00</td>
+                        <td>500 MB</td>
+                        <td>Completado</td>
+                        <td>Completado</td>
+                    </tr>
+                    <tr>
+                        <td>Backup 1</td>
+                        <td>2024-06-01 12:00:00</td>
+                        <td>500 MB</td>
+                        <td>Completado</td>
+                        <td>Completado</td>
+                    </tr>
+                    <tr>
+                        <td>Backup 1</td>
+                        <td>2024-06-01 12:00:00</td>
+                        <td>500 MB</td>
+                        <td>Completado</td>
+                        <td>Completado</td>
+                    </tr>
+                    <tr>
+                        <td>Backup 1</td>
+                        <td>2024-06-01 12:00:00</td>
+                        <td>500 MB</td>
+                        <td>Completado</td>
+                        <td>Completado</td>
+                    </tr>
+                    <tr>
+                        <td>Backup 1</td>
+                        <td>2024-06-01 12:00:00</td>
+                        <td>500 MB</td>
+                        <td>Completado</td>
+                        <td>Completado</td>
+                    </tr>
+                    <tr>
+                        <td>Backup 1</td>
+                        <td>2024-06-01 12:00:00</td>
+                        <td>500 MB</td>
+                        <td>Completado</td>
+                        <td>Completado</td>
+                    </tr>
+                    <tr>
+                        <td>Backup 1</td>
+                        <td>2024-06-01 12:00:00</td>
+                        <td>500 MB</td>
+                        <td>Completado</td>
+                        <td>Completado</td>
+                    </tr>
+                    <tr>
+                        <td>Backup 1</td>
+                        <td>2024-06-01 12:00:00</td>
+                        <td>500 MB</td>
+                        <td>Completado</td>
+                        <td>Completado</td>
+                    </tr>
+                    <tr>
+                        <td>Backup 1</td>
+                        <td>2024-06-01 12:00:00</td>
+                        <td>500 MB</td>
+                        <td>Completado</td>
+                        <td>Completado</td>
+                    </tr>
+                </tbody>
+            </table-->
+            
+        </div>
+    </div>
+
+    <script src="../../node_modules/xel/xel.js" type="module"></script>
+    <script src="../../renderer.js"></script>
+</body>
+</html>

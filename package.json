@@ -1,0 +1,30 @@
+{
+  "name": "backup",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@flystorage/aws-s3": "^1.2.0",
+    "@flystorage/file-storage": "^1.2.2",
+    "@flystorage/local-fs": "^1.2.0",
+    "@journeyapps/sqlcipher": "^5.3.1",
+    "alpinejs": "^3.15.8",
+    "archiver": "^7.0.1",
+    "auto-launch": "^5.0.6",
+    "chokidar": "^5.0.0",
+    "conf": "^15.1.0",
+    "electron": "^40.6.1",
+    "electron-localshortcut": "^3.2.1",
+    "keytar": "^7.9.0",
+    "node-cron": "^4.2.1",
+    "xel": "^0.40.6"
+  }
+}
